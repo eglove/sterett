@@ -31,6 +31,8 @@ scripts/.cookies.txt
 *.pull-prod-backup-shm
 
 # Local scratch / verification artifacts
+.dryrun/
+.dryrun-*/
 _seedtest*.db
 _seedtest*.db-shm
 _seedtest*.db-wal

@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
     "typecheck": "astro check",
-    "pull:prod": "node scripts/pull-prod.mjs"
+    "pull:prod": "node scripts/pull-prod.mjs",
+    "migrate:check": "node scripts/migrate-check.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.10",

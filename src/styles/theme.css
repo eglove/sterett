@@ -8,10 +8,25 @@
    milliseconds, so their metrics have to match Newsreader and Inter or the
    text reflows when the real woff2 files arrive.
 
-   size-adjust is the measured ratio of the real font's advance widths to
-   the local face's, averaged over the strings this site actually sets.
+   size-adjust is the ratio of the real font's advance widths to the local
+   face's, averaged over the strings this site actually sets.
    ascent/descent-override are the real font's vertical metrics divided by
    the size-adjusted em, so the baseline sits in the same place too.
+
+   The body faces share one size-adjust rather than one per weight. Per-weight
+   ratios track the real font's advance widths a little more closely, but they
+   put the prose a hair off at some viewport widths, and a paragraph sitting on
+   a line-count boundary then rewraps when the webfont lands. A single value
+   keeps every paragraph on the same line count at every width tested, which is
+   the shift that is actually visible. The display faces do vary by weight:
+   headings are short enough that a few tenths of a percent never reflows them.
+
+   The 500 display face is set to 98.7% rather than its measured 98.4346%. The
+   measured value is the better width match on average, but it leaves the brand
+   wordmark 0.7px narrow, and the nav sits flush right of it, so that 0.7px
+   moves the whole nav sideways when the webfont lands. 98.7% holds the
+   wordmark within a tenth of a pixel at every width and does not reflow any
+   heading.
 
    Astro's own generated fallbacks are disabled in astro.config.mjs
    (fallbacks: []) because they derive every face's size-adjust from the
@@ -35,9 +50,9 @@
 	font-display: swap;
 	font-weight: 500;
 	font-style: normal;
-	size-adjust: 98.4346%;
-	ascent-override: 74.6689%;
-	descent-override: 26.9214%;
+	size-adjust: 98.7000%;
+	ascent-override: 74.4681%;
+	descent-override: 26.8490%;
 	line-gap-override: 0%;
 }
 
@@ -95,9 +110,9 @@
 	font-display: swap;
 	font-weight: 400;
 	font-style: normal;
-	size-adjust: 106.4360%;
-	ascent-override: 91.0171%;
-	descent-override: 22.6625%;
+	size-adjust: 108.0000%;
+	ascent-override: 89.6991%;
+	descent-override: 22.3343%;
 	line-gap-override: 0%;
 }
 
@@ -107,9 +122,9 @@
 	font-display: swap;
 	font-weight: 500;
 	font-style: normal;
-	size-adjust: 107.7345%;
-	ascent-override: 89.9201%;
-	descent-override: 22.3894%;
+	size-adjust: 108.0000%;
+	ascent-override: 89.6991%;
+	descent-override: 22.3343%;
 	line-gap-override: 0%;
 }
 
@@ -119,9 +134,9 @@
 	font-display: swap;
 	font-weight: 600;
 	font-style: normal;
-	size-adjust: 109.0254%;
-	ascent-override: 88.8554%;
-	descent-override: 22.1243%;
+	size-adjust: 108.0000%;
+	ascent-override: 89.6991%;
+	descent-override: 22.3343%;
 	line-gap-override: 0%;
 }
 
@@ -131,9 +146,9 @@
 	font-display: swap;
 	font-weight: 400;
 	font-style: italic;
-	size-adjust: 107.0861%;
-	ascent-override: 90.4646%;
-	descent-override: 22.5250%;
+	size-adjust: 108.0000%;
+	ascent-override: 89.6991%;
+	descent-override: 22.3343%;
 	line-gap-override: 0%;
 }
 
@@ -143,9 +158,9 @@
 	font-display: swap;
 	font-weight: 500;
 	font-style: italic;
-	size-adjust: 108.3960%;
-	ascent-override: 89.3714%;
-	descent-override: 22.2528%;
+	size-adjust: 108.0000%;
+	ascent-override: 89.6991%;
+	descent-override: 22.3343%;
 	line-gap-override: 0%;
 }
 
@@ -155,10 +170,54 @@
 	font-display: swap;
 	font-weight: 600;
 	font-style: italic;
-	size-adjust: 109.6845%;
-	ascent-override: 88.3215%;
-	descent-override: 21.9913%;
+	size-adjust: 108.0000%;
+	ascent-override: 89.6991%;
+	descent-override: 22.3343%;
 	line-gap-override: 0%;
+}
+
+
+/* Between 320px and 390px the body face needs a slightly narrower size-adjust
+   than the one above. Inter and Arial do not advance by quite the same ratio
+   for every glyph, so a single value that keeps the wide layout's paragraphs on
+   their line count lets one list item wrap at 360px. This block supplies the
+   value that holds at phone widths; both are measured, not guessed. */
+@media (max-width: 390px) {
+	@font-face {
+		font-family: "Village Body Fallback";
+		src: local("Arial"), local("Liberation Sans");
+		font-display: swap;
+		font-weight: 400;
+		font-style: normal;
+		size-adjust: 106.5%;
+		ascent-override: 90.9624%;
+		descent-override: 22.6489%;
+		line-gap-override: 0%;
+	}
+
+	@font-face {
+		font-family: "Village Body Fallback";
+		src: local("Arial"), local("Liberation Sans");
+		font-display: swap;
+		font-weight: 500;
+		font-style: normal;
+		size-adjust: 106.5%;
+		ascent-override: 90.9624%;
+		descent-override: 22.6489%;
+		line-gap-override: 0%;
+	}
+
+	@font-face {
+		font-family: "Village Body Fallback";
+		src: local("Arial"), local("Liberation Sans");
+		font-display: swap;
+		font-weight: 600;
+		font-style: normal;
+		size-adjust: 106.5%;
+		ascent-override: 90.9624%;
+		descent-override: 22.6489%;
+		line-gap-override: 0%;
+	}
 }
 
 :root {

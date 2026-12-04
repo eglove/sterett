@@ -166,11 +166,12 @@ const board = (trustees ?? []).map((trustee) => ({
 		margin-top: 2em;
 	}
 
-	/* The paragraph under the title reads as the page's lede. */
+	/* The paragraph under the title reads as the page's lede. The measure is in
+	   em rather than ch so the column does not resize when the webfont lands. */
 	.page-head__prose :global(h1 + p) {
 		font-size: var(--step-1);
 		line-height: 1.6;
-		max-width: 54ch;
+		max-width: 34.071em;
 	}
 
 	.page-head__title {

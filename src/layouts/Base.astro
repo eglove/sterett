@@ -75,8 +75,14 @@ const pageCtx = createPublicPageContext({
 		<link rel="icon" type="image/png" href="/village-mark.png" />
 		<link rel="apple-touch-icon" href="/village-mark.png" />
 		<title>{fullTitle}</title>
-		<Font cssVariable="--font-display" preload />
-		<Font cssVariable="--font-body" />
+		{/* Preload the upright file of each family and nothing else. Each family
+		   ships one upright woff2 covering every weight plus one italic woff2, and
+		   the italic is only used in blockquotes and pull quotes further down the
+		   page. Preloading it competed with the body font for bandwidth on the
+		   critical path. Filter by style, not weight: the preload list records one
+		   entry per file tagged with the first weight that referenced it. */}
+		<Font cssVariable="--font-display" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-body" preload={[{ style: "normal" }]} />
 		<EmDashHead page={pageCtx} />
 		<script>
 			import "../scripts/retire-service-worker";

@@ -3,6 +3,164 @@
    Palette: lake water, limestone paper, Ozark clay.
    ========================================================================== */
 
+/* --- metric-matched fallback faces ----------------------------------------
+   These are what the page renders with for the first few hundred
+   milliseconds, so their metrics have to match Newsreader and Inter or the
+   text reflows when the real woff2 files arrive.
+
+   size-adjust is the measured ratio of the real font's advance widths to
+   the local face's, averaged over the strings this site actually sets.
+   ascent/descent-override are the real font's vertical metrics divided by
+   the size-adjusted em, so the baseline sits in the same place too.
+
+   Astro's own generated fallbacks are disabled in astro.config.mjs
+   (fallbacks: []) because they derive every face's size-adjust from the
+   italic file alone, which is ~8% too narrow for the headings. */
+
+@font-face {
+	font-family: "Village Display Fallback";
+	src: local("Georgia"), local("Gelasio");
+	font-display: swap;
+	font-weight: 400;
+	font-style: normal;
+	size-adjust: 96.0416%;
+	ascent-override: 76.5293%;
+	descent-override: 27.5922%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Display Fallback";
+	src: local("Georgia"), local("Gelasio");
+	font-display: swap;
+	font-weight: 500;
+	font-style: normal;
+	size-adjust: 98.4346%;
+	ascent-override: 74.6689%;
+	descent-override: 26.9214%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Display Fallback";
+	src: local("Georgia"), local("Gelasio");
+	font-display: swap;
+	font-weight: 600;
+	font-style: normal;
+	size-adjust: 101.1291%;
+	ascent-override: 72.6794%;
+	descent-override: 26.2041%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Display Fallback";
+	src: local("Georgia"), local("Gelasio");
+	font-display: swap;
+	font-weight: 400;
+	font-style: italic;
+	size-adjust: 89.6447%;
+	ascent-override: 81.9903%;
+	descent-override: 29.5611%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Display Fallback";
+	src: local("Georgia"), local("Gelasio");
+	font-display: swap;
+	font-weight: 500;
+	font-style: italic;
+	size-adjust: 93.4279%;
+	ascent-override: 78.6703%;
+	descent-override: 28.3641%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Display Fallback";
+	src: local("Georgia"), local("Gelasio");
+	font-display: swap;
+	font-weight: 600;
+	font-style: italic;
+	size-adjust: 97.6650%;
+	ascent-override: 75.2573%;
+	descent-override: 27.1336%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Body Fallback";
+	src: local("Arial"), local("Liberation Sans");
+	font-display: swap;
+	font-weight: 400;
+	font-style: normal;
+	size-adjust: 106.4360%;
+	ascent-override: 91.0171%;
+	descent-override: 22.6625%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Body Fallback";
+	src: local("Arial"), local("Liberation Sans");
+	font-display: swap;
+	font-weight: 500;
+	font-style: normal;
+	size-adjust: 107.7345%;
+	ascent-override: 89.9201%;
+	descent-override: 22.3894%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Body Fallback";
+	src: local("Arial"), local("Liberation Sans");
+	font-display: swap;
+	font-weight: 600;
+	font-style: normal;
+	size-adjust: 109.0254%;
+	ascent-override: 88.8554%;
+	descent-override: 22.1243%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Body Fallback";
+	src: local("Arial"), local("Liberation Sans");
+	font-display: swap;
+	font-weight: 400;
+	font-style: italic;
+	size-adjust: 107.0861%;
+	ascent-override: 90.4646%;
+	descent-override: 22.5250%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Body Fallback";
+	src: local("Arial"), local("Liberation Sans");
+	font-display: swap;
+	font-weight: 500;
+	font-style: italic;
+	size-adjust: 108.3960%;
+	ascent-override: 89.3714%;
+	descent-override: 22.2528%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Village Body Fallback";
+	src: local("Arial"), local("Liberation Sans");
+	font-display: swap;
+	font-weight: 600;
+	font-style: italic;
+	size-adjust: 109.6845%;
+	ascent-override: 88.3215%;
+	descent-override: 21.9913%;
+	line-gap-override: 0%;
+}
+
 :root {
 	--paper: #f7f3ec;
 	--paper-raised: #fffdf9;
@@ -22,10 +180,11 @@
 	--line: rgba(22, 33, 31, 0.14);
 	--line-strong: rgba(22, 33, 31, 0.3);
 
-	/* Astro's Font component owns --font-display and --font-body. These aliases
-	   read those values and fall back to system faces when fonts are disabled. */
-	--type-display: var(--font-display, Georgia, "Times New Roman", serif);
-	--type-body: var(--font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+	/* Astro's Font component owns --font-display and --font-body, and each value
+	   already ends in the metric-matched fallback faces declared above. These
+	   aliases are the last resort for when the Font component is not rendered. */
+	--type-display: var(--font-display, "Village Display Fallback", Georgia, serif);
+	--type-body: var(--font-body, "Village Body Fallback", Arial, sans-serif);
 
 	--step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
 	--step-0: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
@@ -43,7 +202,10 @@
 	--space-xl: 4rem;
 	--space-2xl: 6rem;
 
-	--measure: 66ch;
+	/* 66ch of Inter, expressed in em so the column is the same width before and
+	   after the webfont swaps in. A ch-based measure resolves against whichever
+	   face is active, so it would jump ~6% on font load. */
+	--measure: 41.642em;
 	--page: 76rem;
 	--gutter: clamp(1.15rem, 4vw, 3rem);
 
@@ -185,7 +347,8 @@ img {
 	font-size: var(--step-1);
 	line-height: 1.55;
 	color: var(--ink-soft);
-	max-width: 54ch;
+	/* 54ch of Inter in em; see --measure. */
+	max-width: 34.071em;
 }
 
 .section--water .lede {

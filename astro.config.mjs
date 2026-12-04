@@ -32,6 +32,13 @@ export default defineConfig({
 		}),
 	],
 	devToolbar: { enabled: false },
+	// Astro generates a metric-matched fallback face per family so text does not
+	// reflow when the woff2 files arrive. Its optimizer derives every face's
+	// size-adjust from a single file per family, and for Newsreader that file is
+	// the italic one (90.17% instead of the 98.43% the headings need), so the
+	// generated fallback is ~8% too narrow and the headings visibly jump. The
+	// fallbacks below are therefore declared per weight and style in
+	// src/styles/theme.css, and Astro's own generation is switched off.
 	fonts: [
 		{
 			provider: fontProviders.google(),
@@ -40,6 +47,8 @@ export default defineConfig({
 			weights: [400, 500, 600],
 			styles: ["normal", "italic"],
 			subsets: ["latin"],
+			fallbacks: ["Village Display Fallback", "Georgia", "serif"],
+			optimizedFallbacks: false,
 		},
 		{
 			provider: fontProviders.google(),
@@ -47,6 +56,8 @@ export default defineConfig({
 			cssVariable: "--font-body",
 			weights: [400, 500, 600],
 			subsets: ["latin"],
+			fallbacks: ["Village Body Fallback", "Arial", "Helvetica", "sans-serif"],
+			optimizedFallbacks: false,
 		},
 	],
 });
